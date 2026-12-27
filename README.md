@@ -26,12 +26,12 @@ See the [PandaKB electronics build guide](https://pandakb.com/build-guides/sofle
 
 ## Firmware
 
-The current bindings are in [`config/sofle.keymap`](config/sofle.keymap), and the settings are in [`config/sofle.conf`](config/sofle.conf). The [build matrix](build.yaml) builds left, right, and settings-reset targets; ZMK Studio is enabled on the left build. Firmware artifacts come from the [GitHub Actions workflow](.github/workflows/build.yml), not a directory in this repo. See the [ZMK installation guide](https://zmk.dev/docs/user-setup) for flashing.
+The [firmware guide](docs/firmware.md) explains the repo structure, French AZERTY mapping, wireless split builds, OLED status widgets, ZMK Studio, and flashing. The current keymap is also shown in [the layer diagram](images/sofle-keymap.svg).
 
 | Layer | Current use |
 | --- | --- |
-| `default` | QWERTY typing, number row, media keys, and thumb keys for `lower` and `raise`. |
-| `lower` | Hold Lower for function keys, numbers, and symbols. |
+| `AZERTY` | French-PC AZERTY typing, symbols on the number row, media keys, and thumb keys for `lower` and `raise`. |
+| `lower` | Hold Lower for function keys, digits, and programming symbols. |
 | `raise` | Hold Raise for navigation, Bluetooth profiles, and GUI-based undo/cut/copy/paste macros. |
 | `adjust` | Hold Lower and Raise together for Bluetooth, RGB, external power, and output controls. |
 
