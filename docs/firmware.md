@@ -2,12 +2,13 @@
 
 ## What this repository contains
 
-This is a ZMK user configuration for the PandaKB Sofle, not a separate ZMK firmware fork. `config/west.yml` fetches ZMK from the upstream `zmkfirmware/zmk` repository. The files you are most likely to edit are:
+This is a ZMK user configuration for the PandaKB Sofle, not a separate ZMK firmware fork. `config/west.yml` fetches ZMK `v0.3` from the upstream `zmkfirmware/zmk` repository, plus the `zmk-nice-oled` display module pinned to a commit. Keep the workflow version in `build.yml` equal to the ZMK version: newer ZMK renames the `nice_nano_v2` board used here. The files you are most likely to edit are:
 
 | File | Purpose |
 | --- | --- |
 | [`config/sofle.keymap`](../config/sofle.keymap) | Key bindings, layers, macros, and the French AZERTY key aliases. |
 | [`config/sofle.conf`](../config/sofle.conf) | Firmware features such as OLED widgets, sleep, encoders, RGB, and ZMK Studio. |
+| [`config/sofle_left.conf`](../config/sofle_left.conf) | Left-half-only settings: reporting the right half's battery. |
 | [`build.yaml`](../build.yaml) | Left/right wireless split builds and the settings-reset build. |
 | [`.github/workflows/build.yml`](../.github/workflows/build.yml) | Runs the upstream ZMK GitHub Actions build workflow. |
 
@@ -19,11 +20,13 @@ Set the host input source to the matching PC layout: **French - PC** on macOS an
 
 The keymap uses `FR_*` aliases from [`config/keys_fr.h`](../config/keys_fr.h), so it is written in terms of intended French characters rather than US-position names. The alias header is from zmk-locale-generator v1.5.0 and includes its Unicode data license. The base layer follows a conventional French AZERTY arrangement; the number row sends the usual French-PC symbols, and holding `lower` gives digits and programming symbols. Verify punctuation on both host input sources after flashing, especially characters that use AltGr/Option.
 
+The physical `<`/`>` key of an AZERTY keyboard does not exist on the Sofle. Hold `raise` and press the base-layer `,` `;` `:` `!` keys for `<` `>` `` ` `` `²`. The backtick may be a dead key on some hosts; press Space after it. If macOS swaps `<` and `²`, change the keyboard type to ISO in the keyboard settings.
+
 The undo/cut/copy/paste macros currently use the macOS Command modifier. They now send the correct French-layout letters, but Windows uses Ctrl for these shortcuts. A separate Windows shortcut mode can be added if you want the same macro positions to work on both systems.
 
 ## OLED and ZMK Studio
 
-The display is already enabled in `config/sofle.conf`. The current built-in widgets request active-layer, battery, and USB/Bluetooth output status. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
+The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen and RGB turn off after 10 minutes without a key press; deep sleep follows after 15 minutes. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
 
 The OLED is a small status display; it is not where the full keymap diagram goes. ZMK Studio is the interactive keymap editor, and the SVG below is a separate, static reference for the layers:
 
