@@ -1,12 +1,112 @@
 draw_config:
-  n_columns: 2
-  key_w: 56
-  key_h: 52
+  n_columns: 1
+  key_w: 64
+  key_h: 64
   split_gap: 28
   outer_pad_w: 24
-  outer_pad_h: 36
-  footer_text: "French-PC AZERTY | generated from config/sofle.keymap"
+  outer_pad_h: 60
+  append_colon_to_layer_header: false
+  svg_extra_style: |
+    svg.keymap { background: #ffffff; font-size: 15px; }
+    text.label { font-size: 20px; }
+    text.shifted { fill: #57606a; font-size: 13px; }
+    text.hold { fill: #57606a; }
+    text.shifted.bt { font-size: 10px; }
+    .layer-LOWER text.shifted { display: none; }
+    text.layer-activator { font-weight: bold; text-decoration: none; }
+    text.footer { font-size: 12px; text-anchor: middle; }
+    .title { font-size: 14px; font-weight: bold; }
+    rect.trans { fill: #ffffff; stroke: #d8dee4; stroke-dasharray: 3, 3; }
+    rect.held { fill: #fdba74; stroke: #ea580c; }
+    rect.mod { fill: #e2e6ea; }
+    rect.bt { fill: #cfe5ff; }
+    rect.danger { fill: #ffd1d1; }
+    rect.rgb { fill: #fff0b8; }
+    rect.media { fill: #eadcff; }
+    rect.nav { fill: #d3f5dc; }
+    rect.edit { fill: #ffe0c7; }
+  # Notes drawn between the two halves, one block per layer. Coordinates are absolute.
+  footer_text: |
+      <tspan x="536" y="90" class="title">Normal typing</tspan>
+      <tspan x="536" y="107">Small character: with Shift</tspan>
+      <tspan x="536" y="124">Digits: Shift, or hold LOWER</tspan>
+      <tspan x="536" y="158">Left knob: turn = volume,</tspan>
+      <tspan x="536" y="175">press = mute</tspan>
+      <tspan x="536" y="540.5" class="title">Digits, F keys, code symbols</tspan>
+      <tspan x="536" y="557.5">Hold LOWER, then press a key</tspan>
+      <tspan x="536" y="591.5">Orange: the key you hold</tspan>
+      <tspan x="536" y="608.5">Dashed: same as normal layer</tspan>
+      <tspan x="536" y="991" class="title">Bluetooth, arrows, editing</tspan>
+      <tspan x="536" y="1008">Device 1-5: five memory slots,</tspan>
+      <tspan x="536" y="1025">one computer or phone each.</tspan>
+      <tspan x="536" y="1042">Press one to switch to it.</tspan>
+      <tspan x="536" y="1059">New device: press a free slot,</tspan>
+      <tspan x="536" y="1076">then pair from that device.</tspan>
+      <tspan x="536" y="1093">Forget device: erases the</tspan>
+      <tspan x="536" y="1110">pairing of the slot in use.</tspan>
+      <tspan x="536" y="1441.5" class="title">Lights and connection</tspan>
+      <tspan x="536" y="1458.5">Hold LOWER and RAISE together</tspan>
+      <tspan x="536" y="1492.5">Yellow: key LEDs and power</tspan>
+      <tspan x="536" y="1509.5">USB/BT: where typing goes when</tspan>
+      <tspan x="536" y="1526.5">both are connected</tspan>
+      <tspan x="536" y="1543.5">Empty keys do nothing</tspan>
 parse_config:
+  # Labels shown on the diagram. "type" selects the colour in svg_extra_style.
+  raw_binding_map:
+    "&kp FR_AMPS": {t: "&", s: "1"}
+    "&kp FR_E_ACUTE": {t: "é", s: "2"}
+    "&kp FR_DQT": {t: "\"", s: "3"}
+    "&kp FR_APOS": {t: "'", s: "4"}
+    "&kp FR_LPAR": {t: "(", s: "5"}
+    "&kp FR_MINUS": {t: "-", s: "6"}
+    "&kp FR_E_GRAVE": {t: "è", s: "7"}
+    "&kp FR_UNDER": {t: "_", s: "8"}
+    "&kp FR_C_CEDILLA": {t: "ç", s: "9"}
+    "&kp FR_A_GRAVE": {t: "à", s: "0"}
+    "&kp FR_CARET": {t: "^", s: "¨"}
+    "&kp FR_U_GRAVE": {t: "ù", s: "%"}
+    "&kp FR_COMMA": {t: ",", s: "?"}
+    "&kp FR_SEMI": {t: ";", s: "."}
+    "&kp FR_COLON": {t: ":", s: "/"}
+    "&kp FR_EXCL": {t: "!", s: "§"}
+    "&kp FR_EQUAL": {t: "=", s: "+"}
+    "&kp LSHFT": {t: "Shift", type: "mod"}
+    "&kp RSHFT": {t: "Shift", type: "mod"}
+    "&kp LCTRL": {t: "Ctrl", type: "mod"}
+    "&kp LALT": {t: "Alt", type: "mod"}
+    "&kp LGUI": {t: "Cmd/ Win", type: "mod"}
+    "&kp C_MUTE": {t: "Mute", h: "press", type: "media"}
+    "&kp C_PLAY_PAUSE": {t: "Play/ pause", type: "media"}
+    "&kp LEFT": {t: "←", type: "nav"}
+    "&kp DOWN": {t: "↓", type: "nav"}
+    "&kp UP": {t: "↑", type: "nav"}
+    "&kp RIGHT": {t: "→", type: "nav"}
+    "&kp PG_UP": {t: "Page up", type: "nav"}
+    "&kp PG_DN": {t: "Page down", type: "nav"}
+    "&M_UNDO": {t: "Undo", h: "Cmd+Z", type: "edit"}
+    "&M_CUT": {t: "Cut", h: "Cmd+X", type: "edit"}
+    "&M_COPY": {t: "Copy", h: "Cmd+C", type: "edit"}
+    "&M_PASTE": {t: "Paste", h: "Cmd+V", type: "edit"}
+    "&bt BT_SEL 0": {t: "Device 1", s: "Bluetooth", type: "bt"}
+    "&bt BT_SEL 1": {t: "Device 2", s: "Bluetooth", type: "bt"}
+    "&bt BT_SEL 2": {t: "Device 3", s: "Bluetooth", type: "bt"}
+    "&bt BT_SEL 3": {t: "Device 4", s: "Bluetooth", type: "bt"}
+    "&bt BT_SEL 4": {t: "Device 5", s: "Bluetooth", type: "bt"}
+    "&bt BT_CLR": {t: "Forget device", type: "danger"}
+    "&out OUT_TOG": {t: "USB/BT", type: "bt"}
+    "&ext_power EP_TOG": {t: "LED+OLED power", type: "rgb"}
+    "&rgb_ug RGB_HUD": {t: "Color -", type: "rgb"}
+    "&rgb_ug RGB_HUI": {t: "Color +", type: "rgb"}
+    "&rgb_ug RGB_SAD": {t: "Satur. -", type: "rgb"}
+    "&rgb_ug RGB_SAI": {t: "Satur. +", type: "rgb"}
+    "&rgb_ug RGB_EFF": {t: "Next effect", type: "rgb"}
+    "&rgb_ug RGB_BRD": {t: "Bright -", type: "rgb"}
+    "&rgb_ug RGB_BRI": {t: "Bright +", type: "rgb"}
+    "&rgb_ug RGB_TOG": {t: "LEDs on/off", type: "rgb"}
+  trans_legend: {t: "", type: trans}
+  layer_legend_map:
+    "LOWER - hold the left thumb key": "Hold LOWER"
+    "RAISE - hold the right thumb key": "Hold RAISE"
   zmk_keycode_map:
     FR_A: "A"
     FR_Z: "Z"
@@ -78,3 +178,14 @@ parse_config:
     FR_LBKT: "["
     FR_RBKT: "]"
     FR_BSLH: "\\"
+    ESC: "Esc"
+    TAB: "Tab"
+    BSPC: "Back space"
+    SPACE: "Space"
+    RET: "Enter"
+    DEL: "Del"
+    INS: "Insert"
+    PSCRN: "Print screen"
+    K_CMENU: "Menu"
+    CLCK: "Caps lock"
+    KP_MULTIPLY: "*"

@@ -24,6 +24,15 @@ The physical `<`/`>` key of an AZERTY keyboard does not exist on the Sofle. Hold
 
 The undo/cut/copy/paste macros currently use the macOS Command modifier. They now send the correct French-layout letters, but Windows uses Ctrl for these shortcuts. A separate Windows shortcut mode can be added if you want the same macro positions to work on both systems.
 
+## Bluetooth devices
+
+The keyboard remembers up to five computers or phones, one per slot. Hold `raise` and use the left half's top row:
+
+- **Device 1 to 5** (`BT_SEL 0` to `BT_SEL 4`) switches to that slot. To pair a new device, select a free slot, then connect to the keyboard from that device's Bluetooth settings.
+- **Forget device** (`BT_CLR`) erases the pairing of the slot in use. Also remove the keyboard from that device's Bluetooth settings before pairing again.
+
+When USB and Bluetooth are both connected, **USB/BT** (hold `lower` and `raise`, then press the right encoder position) chooses which one receives typing.
+
 ## OLED and ZMK Studio
 
 The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen and RGB turn off after 10 minutes without a key press; deep sleep follows after 15 minutes. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
@@ -36,6 +45,8 @@ To regenerate the SVG after changing the keymap, install `keymap-drawer` and run
 
 ```sh
 keymap -c config/keymap-drawer.yaml parse --zmk-keymap config/sofle.keymap --columns 6 \
+  --layer-names "AZERTY - normal layer" "LOWER - hold the left thumb key" \
+    "RAISE - hold the right thumb key" "ADJUST - hold both thumb keys" \
   | keymap -c config/keymap-drawer.yaml draw - > images/sofle-keymap.svg
 ```
 
