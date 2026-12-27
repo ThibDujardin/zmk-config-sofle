@@ -1,0 +1,33 @@
+config SOFLE_RIPPLE
+    bool "Water drop LED effect that starts at each pressed key"
+    depends on ZMK_RGB_UNDERGLOW
+    help
+      Adds a fifth LED effect after solid, breathe, spectrum and swirl.
+      Written for ZMK v0.3 and a Sofle with 36 LEDs per half.
+
+if SOFLE_RIPPLE
+
+config SOFLE_RIPPLE_FIRST_KEY_LED
+    int "Index of the first per-key LED in each half's chain"
+    range 6 7
+    default 7
+    help
+      PandaKB's QMK firmware counts one unused LED, six underglow LEDs, then
+      the keys (7). Use 6 if drops start one key away from the pressed key.
+
+config SOFLE_RIPPLE_DURATION_MS
+    int "Lifetime of a drop in milliseconds"
+    range 200 3000
+    default 900
+
+config SOFLE_RIPPLE_SPEED
+    int "Speed of the ring, in key widths per second"
+    range 2 60
+    default 14
+
+config SOFLE_RIPPLE_WIDTH
+    int "Thickness of the ring, in hundredths of a key width"
+    range 50 500
+    default 130
+
+endif

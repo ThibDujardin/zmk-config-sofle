@@ -1,0 +1,5 @@
+description: Starts a water drop at the key position given as parameter. Sent by the left half to the right half.
+
+compatible: "sofle,behavior-ripple"
+
+include: one_param.yaml

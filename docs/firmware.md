@@ -33,9 +33,13 @@ The keyboard remembers up to five computers or phones, one per slot. Hold `raise
 
 When USB and Bluetooth are both connected, **USB/BT** (hold `lower` and `raise`, then press the right encoder position) chooses which one receives typing.
 
+## Screenshots
+
+macOS does not use the Print Screen key. Hold `raise` and press the Z position for the macOS screenshot tool (Cmd+Shift+5), or the R position for the Windows Print Screen key.
+
 ## OLED and ZMK Studio
 
-The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen and RGB turn off after 10 minutes without a key press; deep sleep follows after 15 minutes. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
+The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen turns off after 10 minutes without a key press. Deep sleep follows after 15 minutes and also cuts power to the LEDs. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
 
 The OLED is a small status display; it is not where the full keymap diagram goes. ZMK Studio is the interactive keymap editor, and the SVG below is a separate, static reference for the layers:
 
@@ -49,6 +53,28 @@ keymap -c config/keymap-drawer.yaml parse --zmk-keymap config/sofle.keymap --col
     "RAISE - hold the right thumb key" "ADJUST - hold both thumb keys" \
   | keymap -c config/keymap-drawer.yaml draw - > images/sofle-keymap.svg
 ```
+
+## LED effects
+
+**Next effect** cycles through five effects: solid, breathe, spectrum, swirl, and water drop. The first four come from ZMK `v0.3`.
+
+Water drop is added by [`firmware/ripple`](../firmware/ripple). The LEDs stay dark until a key is pressed, then a ring spreads from that key across both halves. It uses the current color, saturation, and brightness. Its speed, width, and duration are the `CONFIG_SOFLE_RIPPLE_*` options in `firmware/ripple/Kconfig`, which can be set in `config/sofle.conf`. Both halves need firmware from the same build. During fast typing the right half may skip some rings from left-hand keys, because key reports go first.
+
+The LED order comes from PandaKB's QMK source and has not been checked on this keyboard. If rings start one key away from the pressed key, set `CONFIG_SOFLE_RIPPLE_FIRST_KEY_LED=6`.
+
+- **Color -/+** works in solid, breathe, and water drop. Spectrum and swirl run through all colors by themselves.
+- **Satur. -/+** works in every effect. It starts at the maximum, so use **Satur. -** first. At zero the LEDs are white and **Color -/+** shows no change.
+- **Bright -/+** works in all except breathe, which controls the brightness itself.
+
+## LEDs or OLED stay off
+
+**Power OFF** cuts power to the LEDs and OLED on both halves, and the keyboard remembers it across restarts and flashing. While power is off, the other LED keys have no visible effect. To recover:
+
+1. Switch both halves on and check that both type. Hold `lower` and `raise`, then press **Power ON** (the Tab position). The LEDs should light immediately.
+2. Wait 10 seconds so the state is saved.
+3. Unplug USB, switch both halves off, wait 30 seconds, then switch them back on. The OLED controller is only initialised at startup. On this keyboard the reset button did not bring the screens back, but a full power cut did.
+
+If that does not work, use "Restore Stock Settings" in ZMK Studio in case an older saved keymap hides the key. As a last resort, flash `settings_reset` and then the normal firmware on both halves; this also clears Bluetooth pairings.
 
 ## Build and flash
 
