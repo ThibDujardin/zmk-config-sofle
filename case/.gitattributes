@@ -1,0 +1,4 @@
+# Preserve CAD exports as-is and keep line-oriented diffs for docs and scripts.
+*.brep binary
+*.step binary
+*.stl binary
