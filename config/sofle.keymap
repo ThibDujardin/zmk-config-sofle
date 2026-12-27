@@ -13,6 +13,7 @@
 
 #ifndef KEYMAP_DRAWER
 #include "keys_fr.h"
+#include "keys_fr_mac.h"
 #endif
 
 #define BASE 0
@@ -97,17 +98,17 @@
         default_layer {
             display-name = "AZERTY";
 // ------------------------------------------------------------------------------------------------------------
-// |  ESC | & | é | " | ' | ( |                         | - | è | _ | ç | à | BKSPC |
+// |  ESC | & | é | " | ' | ( |                         | § | è | ! | ç | à | BKSPC |
 // |  TAB | A | Z | E | R | T |                         | Y | U | I | O | P |   ^   |
 // | SHIFT| Q | S | D | F | G |                         | H | J | K | L | M |   ù   |
-// | CTRL | W | X | C | V | B | MUTE | | PLAY_PAUSE | N | , | ; | : | ! | SHIFT |
-//               | CTRL | ALT | GUI | LOWER | SPACE | | ENTER | RAISE | = | ~ | - |
+// | CTRL | W | X | C | V | B | MUTE | | PLAY_PAUSE | N | , | ; | : | = | SHIFT |
+//               | CTRL | ALT | GUI | LOWER | SPACE | | ENTER | RAISE | ) | $ | - |
             bindings = <
-&kp ESC   &kp FR_AMPS &kp FR_E_ACUTE &kp FR_DQT &kp FR_APOS &kp FR_LPAR                &kp FR_MINUS &kp FR_E_GRAVE &kp FR_UNDER &kp FR_C_CEDILLA &kp FR_A_GRAVE &kp BSPC
+&kp ESC   &kp FR_AMPS &kp FR_E_ACUTE &kp FR_DQT &kp FR_APOS &kp FR_LPAR                &kp MAC_SECT  &kp FR_E_GRAVE &kp MAC_EXCL &kp FR_C_CEDILLA &kp FR_A_GRAVE &kp BSPC
 &kp TAB   &kp FR_A    &kp FR_Z       &kp FR_E   &kp FR_R    &kp FR_T                   &kp FR_Y     &kp FR_U       &kp FR_I     &kp FR_O         &kp FR_P       &kp FR_CARET
 &kp LSHFT &kp FR_Q    &kp FR_S       &kp FR_D   &kp FR_F    &kp FR_G                   &kp FR_H     &kp FR_J       &kp FR_K     &kp FR_L         &kp FR_M       &kp FR_U_GRAVE
-&kp LCTRL &kp FR_W    &kp FR_X       &kp FR_C   &kp FR_V    &kp FR_B &kp C_MUTE &kp C_PLAY_PAUSE &kp FR_N &kp FR_COMMA &kp FR_SEMI &kp FR_COLON &kp FR_EXCL &kp RSHFT
-                          &kp LCTRL &kp LALT &kp LGUI &mo LOWER &kp SPACE &kp RET &mo RAISE &kp FR_EQUAL &kp FR_TILDE &kp FR_MINUS
+&kp LCTRL &kp FR_W    &kp FR_X       &kp FR_C   &kp FR_V    &kp FR_B &kp C_MUTE &kp C_PLAY_PAUSE &kp FR_N &kp FR_COMMA &kp FR_SEMI &kp FR_COLON &kp MAC_EQUAL &kp RSHFT
+                          &kp LCTRL &kp LALT &kp LGUI &mo LOWER &kp SPACE &kp RET &mo RAISE &kp MAC_RPAR &kp FR_DLLR &kp MAC_MINUS
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
@@ -124,8 +125,8 @@
             bindings = <
 &trans    &kp F1    &kp F2    &kp F3      &kp F4    &kp F5                    &kp F6    &kp F7   &kp F8          &kp F9    &kp F10   &kp F11
 &trans    &kp FR_N1 &kp FR_N2 &kp FR_N3    &kp FR_N4 &kp FR_N5                  &kp FR_N6 &kp FR_N7 &kp FR_N8        &kp FR_N9 &kp FR_N0 &kp F12
-&trans    &kp FR_EXCL &kp FR_AT &kp FR_HASH &kp FR_DLLR &kp FR_PRCNT            &kp FR_CARET &kp FR_AMPS &kp KP_MULTIPLY &kp FR_LPAR &kp FR_RPAR &kp FR_PIPE
-&trans    &kp FR_EQUAL &kp FR_MINUS &kp FR_PLUS &kp FR_LBRC &kp FR_RBRC &trans &trans &kp FR_LBKT &kp FR_RBKT &kp FR_SEMI &kp FR_COLON &kp FR_BSLH &trans
+&trans    &kp MAC_EXCL &kp MAC_AT &kp MAC_HASH &kp FR_DLLR &kp FR_PRCNT            &kp FR_CARET &kp FR_AMPS &kp KP_MULTIPLY &kp FR_LPAR &kp MAC_RPAR &kp MAC_PIPE
+&trans    &kp MAC_EQUAL &kp MAC_MINUS &kp MAC_PLUS &kp MAC_LBRC &kp MAC_RBRC &trans &trans &kp MAC_LBKT &kp MAC_RBKT &kp FR_SEMI &kp FR_COLON &kp MAC_BSLH &trans
                     &trans    &trans      &trans    &trans     &trans &trans  &trans    &trans   &trans          &trans
             >;
 
@@ -138,13 +139,13 @@
 // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |  DEL  |
 // |       | INS  | SHOT | MENU  | PSCR  |      |                | PGUP |PGDWN |       |      |       | BKSPC |
 // |       | ALT  | CTRL | SHIFT |       | CAPS |                | <-   |   v  |   ^   |  ->  |  DEL  | BKSPC |
-// |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |  <   |   >   |  `   |   ²   |       |
+// |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |  <   |   >   |  `   |   ~   |       |
 //                |      |       |       |      |      |  |      |      |      |       |      |
             bindings = <
 &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &trans    &trans    &trans   &trans    &trans  &kp DEL
 &trans     &kp INS      &kp LG(FR_N4) &kp K_CMENU &kp PSCRN    &trans                        &kp PG_UP &kp PG_DN &trans   &trans    &trans  &kp BSPC
 &trans     &kp LALT     &kp LCTRL    &kp LSHFT    &trans       &kp CLCK                      &kp LEFT  &kp DOWN  &kp UP   &kp RIGHT &kp DEL &kp BSPC
-&trans     &M_UNDO      &M_CUT       &M_COPY      &M_PASTE     &trans        &trans  &trans  &trans    &kp FR_LT &kp FR_GT &kp FR_GRAVE &kp FR_SUPER2 &trans
+&trans     &M_UNDO      &M_CUT       &M_COPY      &M_PASTE     &trans        &trans  &trans  &trans    &kp MAC_LT &kp MAC_GT &kp MAC_GRAVE &kp MAC_TILDE &trans
                         &trans       &trans       &trans       &trans        &trans  &trans  &trans    &trans    &trans   &trans
             >;
 
