@@ -35,7 +35,7 @@ When USB and Bluetooth are both connected, **USB/BT** (hold `lower` and `raise`,
 
 ## Screenshots
 
-macOS does not use the Print Screen key. Hold `raise` and press the Z position for the macOS screenshot tool (Cmd+Shift+5), or the R position for the Windows Print Screen key.
+macOS does not use the Print Screen key. Hold `raise` and press the Z position to select an area to capture on macOS (Cmd+Shift+4), or the R position for the Windows Print Screen key.
 
 ## OLED and ZMK Studio
 
