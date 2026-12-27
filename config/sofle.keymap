@@ -128,13 +128,13 @@
             display-name = "raise";
 // ------------------------------------------------------------------------------------------------------------
 // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |  DEL  |
-// |       | INS  | PSCR | GUI   |       |      |                | PGUP |PGDWN |       |      |       | BKSPC |
+// |       | INS  | SHOT | MENU  | PSCR  |      |                | PGUP |PGDWN |       |      |       | BKSPC |
 // |       | ALT  | CTRL | SHIFT |       | CAPS |                | <-   |   v  |   ^   |  ->  |  DEL  | BKSPC |
 // |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |  <   |   >   |  `   |   ²   |       |
 //                |      |       |       |      |      |  |      |      |      |       |      |
             bindings = <
 &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &trans    &trans    &trans   &trans    &trans  &kp DEL
-&trans     &kp INS      &kp PSCRN    &kp K_CMENU  &trans       &trans                        &kp PG_UP &kp PG_DN &trans   &trans    &trans  &kp BSPC
+&trans     &kp INS      &kp LG(FR_N5) &kp K_CMENU &kp PSCRN    &trans                        &kp PG_UP &kp PG_DN &trans   &trans    &trans  &kp BSPC
 &trans     &kp LALT     &kp LCTRL    &kp LSHFT    &trans       &kp CLCK                      &kp LEFT  &kp DOWN  &kp UP   &kp RIGHT &kp DEL &kp BSPC
 &trans     &M_UNDO      &M_CUT       &M_COPY      &M_PASTE     &trans        &trans  &trans  &trans    &kp FR_LT &kp FR_GT &kp FR_GRAVE &kp FR_SUPER2 &trans
                         &trans       &trans       &trans       &trans        &trans  &trans  &trans    &trans    &trans   &trans

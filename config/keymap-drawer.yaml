@@ -84,6 +84,8 @@ parse_config:
     "&kp RIGHT": {t: "→", type: "nav"}
     "&kp PG_UP": {t: "Page up", type: "nav"}
     "&kp PG_DN": {t: "Page down", type: "nav"}
+    "&kp LG(FR_N5)": {t: "Screen shot", h: "Mac", type: "edit"}
+    "&kp PSCRN": {t: "Print screen", h: "Windows"}
     "&M_UNDO": {t: "Undo", h: "Cmd+Z", type: "edit"}
     "&M_CUT": {t: "Cut", h: "Cmd+X", type: "edit"}
     "&M_COPY": {t: "Copy", h: "Cmd+C", type: "edit"}
@@ -187,7 +189,6 @@ parse_config:
     RET: "Enter"
     DEL: "Del"
     INS: "Insert"
-    PSCRN: "Print screen"
     K_CMENU: "Menu"
     CLCK: "Caps lock"
     KP_MULTIPLY: "*"

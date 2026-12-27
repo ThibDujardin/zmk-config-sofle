@@ -33,6 +33,10 @@ The keyboard remembers up to five computers or phones, one per slot. Hold `raise
 
 When USB and Bluetooth are both connected, **USB/BT** (hold `lower` and `raise`, then press the right encoder position) chooses which one receives typing.
 
+## Screenshots
+
+macOS does not use the Print Screen key. Hold `raise` and press the Z position for the macOS screenshot tool (Cmd+Shift+5), or the R position for the Windows Print Screen key.
+
 ## OLED and ZMK Studio
 
 The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen turns off after 10 minutes without a key press. Deep sleep follows after 15 minutes and also cuts power to the LEDs. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
