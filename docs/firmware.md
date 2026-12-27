@@ -35,7 +35,7 @@ When USB and Bluetooth are both connected, **USB/BT** (hold `lower` and `raise`,
 
 ## OLED and ZMK Studio
 
-The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen and RGB turn off after 10 minutes without a key press; deep sleep follows after 15 minutes. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
+The display is enabled in `config/sofle.conf` and drawn by the [`nice_oled` module](https://github.com/mctechnology17/zmk-nice-oled), as in PandaKB's own firmware; its options are listed in the module README. The screen turns off after 10 minutes without a key press. Deep sleep follows after 15 minutes and also cuts power to the LEDs. Toggling RGB off no longer turns the screen off. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
 
 The OLED is a small status display; it is not where the full keymap diagram goes. ZMK Studio is the interactive keymap editor, and the SVG below is a separate, static reference for the layers:
 
@@ -49,6 +49,16 @@ keymap -c config/keymap-drawer.yaml parse --zmk-keymap config/sofle.keymap --col
     "RAISE - hold the right thumb key" "ADJUST - hold both thumb keys" \
   | keymap -c config/keymap-drawer.yaml draw - > images/sofle-keymap.svg
 ```
+
+## LEDs or OLED stay off
+
+**Power OFF** cuts power to the LEDs and OLED on both halves, and the keyboard remembers it across restarts and flashing. While power is off, the other LED keys have no visible effect. To recover:
+
+1. Switch both halves on and check that both type. Hold `lower` and `raise`, then press **Power ON** (the Tab position). The LEDs should light immediately.
+2. Wait 10 seconds so the state is saved.
+3. Press reset once on each half. The OLED controller is only initialised at startup, so it stays dark until then.
+
+If that does not work, use "Restore Stock Settings" in ZMK Studio in case an older saved keymap hides the key. As a last resort, flash `settings_reset` and then the normal firmware on both halves; this also clears Bluetooth pairings.
 
 ## Build and flash
 
