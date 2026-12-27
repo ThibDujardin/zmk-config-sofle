@@ -1166,5 +1166,5 @@ rect.edit { fill: #ffe0c7; }
 <tspan x="536" y="1509.5">USB/BT: where typing goes when</tspan>
 <tspan x="536" y="1526.5">both are connected</tspan>
 <tspan x="536" y="1543.5">After Power ON: wait 10 s,</tspan>
-<tspan x="536" y="1560.5">then reset both halves</tspan>
+<tspan x="536" y="1560.5">switch both halves off and on</tspan>
 </text></svg>

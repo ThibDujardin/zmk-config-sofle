@@ -50,13 +50,21 @@ keymap -c config/keymap-drawer.yaml parse --zmk-keymap config/sofle.keymap --col
   | keymap -c config/keymap-drawer.yaml draw - > images/sofle-keymap.svg
 ```
 
+## LED effects
+
+ZMK `v0.3` has four effects, and **Next effect** cycles through them: solid, breathe, spectrum, and swirl. ZMK has no effects that react to key presses.
+
+- **Color -/+** works in solid and breathe. Spectrum and swirl run through all colors by themselves.
+- **Satur. -/+** works in all four. It starts at the maximum, so use **Satur. -** first. At zero the LEDs are white and **Color -/+** shows no change.
+- **Bright -/+** works in all except breathe, which controls the brightness itself.
+
 ## LEDs or OLED stay off
 
 **Power OFF** cuts power to the LEDs and OLED on both halves, and the keyboard remembers it across restarts and flashing. While power is off, the other LED keys have no visible effect. To recover:
 
 1. Switch both halves on and check that both type. Hold `lower` and `raise`, then press **Power ON** (the Tab position). The LEDs should light immediately.
 2. Wait 10 seconds so the state is saved.
-3. Press reset once on each half. The OLED controller is only initialised at startup, so it stays dark until then.
+3. Unplug USB, switch both halves off, wait 30 seconds, then switch them back on. The OLED controller is only initialised at startup. On this keyboard the reset button did not bring the screens back, but a full power cut did.
 
 If that does not work, use "Restore Stock Settings" in ZMK Studio in case an older saved keymap hides the key. As a last resort, flash `settings_reset` and then the normal firmware on both halves; this also clears Bluetooth pairings.
 
