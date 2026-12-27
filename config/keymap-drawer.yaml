@@ -59,9 +59,9 @@ parse_config:
     "&kp FR_DQT": {t: "\"", s: "3"}
     "&kp FR_APOS": {t: "'", s: "4"}
     "&kp FR_LPAR": {t: "(", s: "5"}
-    "&kp FR_MINUS": {t: "-", s: "6"}
+    "&kp MAC_SECT": {t: "§", s: "6"}
     "&kp FR_E_GRAVE": {t: "è", s: "7"}
-    "&kp FR_UNDER": {t: "_", s: "8"}
+    "&kp MAC_EXCL": {t: "!", s: "8"}
     "&kp FR_C_CEDILLA": {t: "ç", s: "9"}
     "&kp FR_A_GRAVE": {t: "à", s: "0"}
     "&kp FR_CARET": {t: "^", s: "¨"}
@@ -69,8 +69,10 @@ parse_config:
     "&kp FR_COMMA": {t: ",", s: "?"}
     "&kp FR_SEMI": {t: ";", s: "."}
     "&kp FR_COLON": {t: ":", s: "/"}
-    "&kp FR_EXCL": {t: "!", s: "§"}
-    "&kp FR_EQUAL": {t: "=", s: "+"}
+    "&kp MAC_EQUAL": {t: "=", s: "+"}
+    "&kp MAC_MINUS": {t: "-", s: "_"}
+    "&kp MAC_RPAR": {t: ")", s: "°"}
+    "&kp FR_DLLR": {t: "$", s: "*"}
     "&kp LSHFT": {t: "Shift", type: "mod"}
     "&kp RSHFT": {t: "Shift", type: "mod"}
     "&kp LCTRL": {t: "Ctrl", type: "mod"}
@@ -143,9 +145,9 @@ parse_config:
     FR_DQT: '"'
     FR_APOS: "'"
     FR_LPAR: "("
-    FR_MINUS: "-"
+    MAC_MINUS: "-"
     FR_E_GRAVE: "è"
-    FR_UNDER: "_"
+    MAC_SECT: "§"
     FR_C_CEDILLA: "ç"
     FR_A_GRAVE: "à"
     FR_CARET: "^"
@@ -153,13 +155,12 @@ parse_config:
     FR_COMMA: ","
     FR_SEMI: ";"
     FR_COLON: ":"
-    FR_EXCL: "!"
-    FR_EQUAL: "="
-    FR_TILDE: "~"
-    FR_LT: "<"
-    FR_GT: ">"
-    FR_GRAVE: "`"
-    FR_SUPER2: "²"
+    MAC_EXCL: "!"
+    MAC_EQUAL: "="
+    MAC_TILDE: "~"
+    MAC_LT: "<"
+    MAC_GT: ">"
+    MAC_GRAVE: "`"
     FR_N1: "1"
     FR_N2: "2"
     FR_N3: "3"
@@ -170,18 +171,18 @@ parse_config:
     FR_N8: "8"
     FR_N9: "9"
     FR_N0: "0"
-    FR_AT: "@"
-    FR_HASH: "#"
+    MAC_AT: "@"
+    MAC_HASH: "#"
     FR_DLLR: "$"
     FR_PRCNT: "%"
-    FR_PIPE: "|"
-    FR_PLUS: "+"
-    FR_RPAR: ")"
-    FR_LBRC: "{"
-    FR_RBRC: "}"
-    FR_LBKT: "["
-    FR_RBKT: "]"
-    FR_BSLH: "\\"
+    MAC_PIPE: "|"
+    MAC_PLUS: "+"
+    MAC_RPAR: ")"
+    MAC_LBRC: "{"
+    MAC_RBRC: "}"
+    MAC_LBKT: "["
+    MAC_RBKT: "]"
+    MAC_BSLH: "\\"
     ESC: "Esc"
     TAB: "Tab"
     BSPC: "Back space"

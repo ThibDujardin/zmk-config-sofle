@@ -30,7 +30,7 @@ The [firmware guide](docs/firmware.md) explains the repo structure, French AZERT
 
 | Layer | Current use |
 | --- | --- |
-| `AZERTY` | French-PC AZERTY typing, symbols on the number row, media keys, and thumb keys for `lower` and `raise`. |
+| `AZERTY` | Mac French AZERTY typing, symbols on the number row, media keys, and thumb keys for `lower` and `raise`. |
 | `lower` | Hold Lower for function keys, digits, and programming symbols. |
 | `raise` | Hold Raise for navigation, Bluetooth profiles, and GUI-based undo/cut/copy/paste macros. |
 | `adjust` | Hold Lower and Raise together for Bluetooth, RGB, external power, and output controls. |

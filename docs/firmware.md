@@ -16,11 +16,13 @@ The left and right targets use `nice_nano_v2` controllers and the `sofle_left` /
 
 ## French AZERTY
 
-Set the host input source to the matching PC layout: **French - PC** on macOS and the standard French AZERTY layout on Windows. The built-in macOS **French** input source uses different symbol positions and does not match these aliases. ZMK sends keyboard HID usages; it cannot change the host's input source.
+Set the macOS input source to **French**, the layout of a Mac AZERTY keyboard. On **French - PC**, **ABC-AZERTY**, or Windows, several symbols come out wrong, including `-`, `!`, `=`, and `@`. ZMK sends key positions; it cannot change the host's input source.
 
-The keymap uses `FR_*` aliases from [`config/keys_fr.h`](../config/keys_fr.h), so it is written in terms of intended French characters rather than US-position names. The alias header is from zmk-locale-generator v1.5.0 and includes its Unicode data license. The base layer follows a conventional French AZERTY arrangement; the number row sends the usual French-PC symbols, and holding `lower` gives digits and programming symbols. Verify punctuation on both host input sources after flashing, especially characters that use AltGr/Option.
+The keymap is written in intended French characters. [`config/keys_fr_mac.h`](../config/keys_fr_mac.h) defines the symbols that are in a different place on a Mac (`MAC_*`). The letters, digits, and remaining symbols come from [`config/keys_fr.h`](../config/keys_fr.h) (`FR_*`), from zmk-locale-generator v1.5.0 with its Unicode data license.
 
-The physical `<`/`>` key of an AZERTY keyboard does not exist on the Sofle. Hold `raise` and press the base-layer `,` `;` `:` `!` keys for `<` `>` `` ` `` `²`. The backtick may be a dead key on some hosts; press Space after it. If macOS swaps `<` and `²`, change the keyboard type to ISO in the keyboard settings.
+The number row and the `, ; : =` keys match a Mac keyboard, with or without Shift. The Sofle has fewer keys, so `)`, `$`, and `-` are on the right thumb row; with Shift they give `°`, `*`, and `_`. Holding `lower` gives digits and programming symbols.
+
+Hold `raise` and press the base-layer `,` `;` `:` `=` keys for `<` `>` `` ` `` `~`. The last two are dead keys; press Space after them. If `<` and `>` give `@` and `#`, change the keyboard type to ANSI in the macOS keyboard settings.
 
 The undo/cut/copy/paste macros currently use the macOS Command modifier. They now send the correct French-layout letters, but Windows uses Ctrl for these shortcuts. A separate Windows shortcut mode can be added if you want the same macro positions to work on both systems.
 
