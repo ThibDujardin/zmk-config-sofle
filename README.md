@@ -1,105 +1,44 @@
-# My Sofle Keyboard Build and Firmware
+# PandaKB Sofle build
 
-![Sofle Keyboard Build current state](images/buildF.jpeg)
-This is my Sofle build, featuring RGB lighting, wireless capability, ZMK firmware, knob, OLED support, and a custom case. It's a very budget-friendly build costing around €80 without keycaps and switches. This README provides an overview of the build process, helpful tips, and links to resources to help you complete your own Sofle build.
+This repository tracks a wireless Sofle keyboard, its 3D-printed case, and its ZMK keymap.
 
-## Introduction
+![FreeCAD view of the left top shell](images/case/top-left.png)
 
-This repository is dedicated to my Sofle split keyboard build, featuring a fully customizable and 3D-printed case, wireless connectivity, and a personal twist on the firmware.
+## Case status
 
-## Components & Purchase Links
+Both top shells have been printed and validated; these are the final top-shell files. The left PLA power slider also worked on a printed USB corner: ON/OFF worked, the USB-C cable went fully in, and charging worked. The slider in PETG and the bottom have not yet been validated in the assembled case.
 
-Below are links to key components used in the build:
+- [Current STL files, test pieces, and CAD sources](case/README.md)
+- [Printing and assembly](docs/printing-and-assembly.md)
+- [Dimensions and coordinate frame](docs/dimensions.md)
+- [Design notes, test history, and next steps](docs/design-and-status.md)
 
-- [PandaKB Sofle RGB MX PCB Kit3 Wireless](https://pandakb.com/products/pcb-kit/sofle-rgb-mx-pcb-kit/)
-- [PS3 Batteries](https://amzn.eu/d/dv2OsZh)
-- Switches: Kailh Deep Sea Silent Pro Box Linear Islet
-- Keycaps: Some aliexpress PBT Keycaps
-- M2 Screws (I used M2x30 but M2x20 or even shorter should be fine.)
-- M2x4x3.5 Heatset Inserts
-- Optional: 6mm x 3mm x (few meters) padding foam.
+## Hardware
 
-## Custom Case Design
+- [PandaKB Sofle RGB MX Kit3 wireless](https://pandakb.com/products/pcb-kit/sofle-rgb-mx-pcb-kit/), nRF52840 nice!nano-type controllers, OLED, and one encoder observed on the left. The physical PCB revision is not confirmed.
+- Outemu Honey Peach V3 silent linear MX switches.
+- Two 3.7 V, 1500 mAh batteries, each 75 × 40 × 3 mm, with MX1.25 connectors.
+- Brass M2 heat-set inserts, 4 mm long and 3.5 mm outside diameter; M2×16 screws through the top plate.
+- Black adhesive foam, 6 mm wide and 3 mm thick, two layers per screw column.
+- White braided Apple USB-C cable used for the corner test.
 
-I will create a custom case for the Sofle keyboard, which will be available for download once complete. The files can be found in the **`/case`** directory of this repository.
+See the [PandaKB electronics build guide](https://pandakb.com/build-guides/sofle-rgb-mx-build-guide/) for the kit, and use the case-specific assembly instructions above.
 
-- **Download the Case Files:**\* \*[Link to case files](/case)
-- **Printing Tips:**\* Recommended material is ABS or PETG for strength and durability.\*
+## Firmware
 
-  - Consider using a 0.1 mm layer height to minimize visible layer lines for a smoother finish.
+The current bindings are in [`config/sofle.keymap`](config/sofle.keymap), and the settings are in [`config/sofle.conf`](config/sofle.conf). The [build matrix](build.yaml) builds left, right, and settings-reset targets; ZMK Studio is enabled on the left build. Firmware artifacts come from the [GitHub Actions workflow](.github/workflows/build.yml), not a directory in this repo. See the [ZMK installation guide](https://zmk.dev/docs/user-setup) for flashing.
 
-  ![Current Progress](images/image_WIP_Case.png)
-  ![Tenting Version](images/schematic_with_tenting.png)
-  The keyboard can be placed on the tenting stand as needed. In the future, I might add new tenting angles.
+| Layer | Current use |
+| --- | --- |
+| `default` | QWERTY typing, number row, media keys, and thumb keys for `lower` and `raise`. |
+| `lower` | Hold Lower for function keys, numbers, and symbols. |
+| `raise` | Hold Raise for navigation, Bluetooth profiles, and GUI-based undo/cut/copy/paste macros. |
+| `adjust` | Hold Lower and Raise together for Bluetooth, RGB, external power, and output controls. |
 
-## Build Guide
+### Layer ideas
 
-For assembling the Sofle keyboard, I used the following detailed guide:
+Ideas only; none have been selected or implemented. Possible candidates: a navigation and editing layer, a numpad layer, or shortcuts for recurring application tasks. Record real usage before choosing a new layer.
 
-- [Sofle RGB MX Build Guide by PandaKB](https://pandakb.com/build-guides/sofle-rgb-mx-build-guide/?spm=a2g0s.imconversation.0.0.f3a23e5fCfvQAx)
+## Credits and licensing
 
-### Case Assembly
-
-To assemble the custom case for your Sofle keyboard, follow these steps:
-
-1. **Print the Case Parts:** Download the case files from the **`/case`** directory and print them using ABS or PETG material for durability.
-2. **Prepare the Case:** Clean up any rough edges or supports from the printed parts.
-3. **Insert Heatset Inserts:** Insert M2\*4\*3.5 heatset inserts into the bottom plate of the case.
-4. **Optional Padding:** Add 6mm x 3mm x (length) padding foam from Amazon into the top case.
-5. **Assembly:** Sandwich the top case, the soldered and tested PCB, and the bottom plate(including the battery) together. Hold the battery in place with electrical tape. Fix everything with M2x30 screws, which can be shortened with a dremel (M2x20 or even M2x18 should fit as well).
-
-Refer to the images below for visual guidance during the assembly process.
-
-![Case Assembly Step 1](images/build1.jpeg)
-I added some 6mm x 3mm x (length) padding foam from Amazon.
-![Case Assembly Step 2](images/build2.jpeg)
-Some electrical tape to fix the battery for easier assembly.
-![Case Assembly Step 3](images/build3.jpeg)
-I used M2x30 screws which I then cut to length with a dremel.
-![Final Build](images/buildF.jpeg)
-
-Make sure to read through the guide thoroughly before starting your build.
-
-## Tips and Tricks
-
-Some helpful tips for assembling your Sofle split keyboard:
-
-- **Preparation:**\* Ensure all components are properly seated before soldering.\*
-- **Diode Orientation:**\* Double-check the orientation of diodes and LEDs.\*
-- **Use Flux:**\* Flux makes soldering easier and cleaner.\*
-
-## Firmware and Configurationß
-
-The firmware for my Sofle build is customized using ZMK, modified from PandaKB's config. The configuration files can be found in the \`\` folder.
-
-- **Firmware:** [Link to firmware files](/firmware)
-
-- **Flashing the Firmware:** Use the ZMK documentation to flash the firmware onto the controllers. (click on action)
-
-- **User Setup Guide:** For detailed setup instructions, refer to the [ZMK User Setup Guide](https://zmk.dev/docs/user-setup).
-
-- **Keymap:** The keymap is fully customizable. The default keymap can be found in **`keymap.json`**.
-
-- **Firmware:**\* \*[Link to firmware files](/firmware)
-
-- **Flashing the Firmware:**\* Use the ZMK documentation to flash the firmware onto the controllers.\*
-
-- **Keymap:**\* The keymap is fully customizable. The default keymap can be found in **`keymap.json`**.\*
-
-## Gallery
-
-Here are some photos from different stages of the build. Have a look at the `images` folder for additional images.
-![Build Stage 1](images/1D9D5923-53C0-4D88-AE8C-32B3E13EC2B7.jpeg)
-
-## Future Improvements
-
-- **Battery Life Optimization:**\* Testing and optimizing battery life with different power-saving modes.\*
-- **Case Design Variants:**\* Plan to create a low-profile variant of the case.\*
-
-## Contributing
-
-Feel free to contribute by suggesting improvements, creating issues, or submitting pull requests. I'd love to hear your thoughts or see your own builds!
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+The shell and bottom derive from [AlexNly's case](https://github.com/AlexNly/zmk-config-sofle/tree/main/case). The Sofle/PandaKB PCB plan has its own [upstream MIT notice](case/sources/pcb/UPSTREAM-NOTICE.txt). See [licensing and provenance](docs/licensing.md): there is no confirmed license covering the whole repository.
