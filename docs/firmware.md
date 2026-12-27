@@ -1,0 +1,41 @@
+# Firmware guide
+
+## What this repository contains
+
+This is a ZMK user configuration for the PandaKB Sofle, not a separate ZMK firmware fork. `config/west.yml` fetches ZMK from the upstream `zmkfirmware/zmk` repository. The files you are most likely to edit are:
+
+| File | Purpose |
+| --- | --- |
+| [`config/sofle.keymap`](../config/sofle.keymap) | Key bindings, layers, macros, and the French AZERTY key aliases. |
+| [`config/sofle.conf`](../config/sofle.conf) | Firmware features such as OLED widgets, sleep, encoders, RGB, and ZMK Studio. |
+| [`build.yaml`](../build.yaml) | Left/right wireless split builds and the settings-reset build. |
+| [`.github/workflows/build.yml`](../.github/workflows/build.yml) | Runs the upstream ZMK GitHub Actions build workflow. |
+
+The left and right targets use `nice_nano_v2` controllers and the `sofle_left` / `sofle_right` shields. The split wireless behavior is provided by those ZMK shields; it is not something you need to implement in the keymap. ZMK Studio's USB RPC snippet is enabled on the left build only.
+
+## French AZERTY
+
+Set the host input source to the matching PC layout: **French - PC** on macOS and the standard French AZERTY layout on Windows. The built-in macOS **French** input source uses different symbol positions and does not match these aliases. ZMK sends keyboard HID usages; it cannot change the host's input source.
+
+The keymap uses `FR_*` aliases from [`config/keys_fr.h`](../config/keys_fr.h), so it is written in terms of intended French characters rather than US-position names. The alias header is from zmk-locale-generator v1.5.0 and includes its Unicode data license. The base layer follows a conventional French AZERTY arrangement; the number row sends the usual French-PC symbols, and holding `lower` gives digits and programming symbols. Verify punctuation on both host input sources after flashing, especially characters that use AltGr/Option.
+
+The undo/cut/copy/paste macros currently use the macOS Command modifier. They now send the correct French-layout letters, but Windows uses Ctrl for these shortcuts. A separate Windows shortcut mode can be added if you want the same macro positions to work on both systems.
+
+## OLED and ZMK Studio
+
+The display is already enabled in `config/sofle.conf`. The current built-in widgets request active-layer, battery, and USB/Bluetooth output status. ZMK Studio is also already enabled, with its USB transport snippet on the left/central build. Connect the left half over USB when using Studio.
+
+The OLED is a small status display; it is not where the full keymap diagram goes. ZMK Studio is the interactive keymap editor, and the SVG below is a separate, static reference for the layers:
+
+![Sofle AZERTY keymap](../images/sofle-keymap.svg)
+
+To regenerate the SVG after changing the keymap, install `keymap-drawer` and run:
+
+```sh
+keymap -c config/keymap-drawer.yaml parse --zmk-keymap config/sofle.keymap --columns 6 \
+  | keymap -c config/keymap-drawer.yaml draw - > images/sofle-keymap.svg
+```
+
+## Build and flash
+
+Push a change to GitHub or run the `Build` workflow manually. Download the left/right firmware artifacts from the workflow run, then follow the [ZMK installation guide](https://zmk.dev/docs/user-setup) to flash them. Use the settings-reset artifact only when you need to clear saved Bluetooth/settings state.
