@@ -21,6 +21,14 @@
 #define ADJUST 3
 
 / {
+    behaviors {
+        // Used by firmware/ripple to start drops on the right half. Names sent to it are limited to 8 characters.
+        ripple: ripple {
+            compatible = "sofle,behavior-ripple";
+            #binding-cells = <1>;
+        };
+    };
+
     macros {
         M_UNDO: M_UNDO {
             compatible = "zmk,behavior-macro";

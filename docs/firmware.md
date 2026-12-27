@@ -56,10 +56,14 @@ keymap -c config/keymap-drawer.yaml parse --zmk-keymap config/sofle.keymap --col
 
 ## LED effects
 
-ZMK `v0.3` has four effects, and **Next effect** cycles through them: solid, breathe, spectrum, and swirl. ZMK has no effects that react to key presses.
+**Next effect** cycles through five effects: solid, breathe, spectrum, swirl, and water drop. The first four come from ZMK `v0.3`.
 
-- **Color -/+** works in solid and breathe. Spectrum and swirl run through all colors by themselves.
-- **Satur. -/+** works in all four. It starts at the maximum, so use **Satur. -** first. At zero the LEDs are white and **Color -/+** shows no change.
+Water drop is added by [`firmware/ripple`](../firmware/ripple). The LEDs stay dark until a key is pressed, then a ring spreads from that key across both halves. It uses the current color, saturation, and brightness. Its speed, width, and duration are the `CONFIG_SOFLE_RIPPLE_*` options in `firmware/ripple/Kconfig`, which can be set in `config/sofle.conf`. Both halves need firmware from the same build. During fast typing the right half may skip some rings from left-hand keys, because key reports go first.
+
+The LED order comes from PandaKB's QMK source and has not been checked on this keyboard. If rings start one key away from the pressed key, set `CONFIG_SOFLE_RIPPLE_FIRST_KEY_LED=6`.
+
+- **Color -/+** works in solid, breathe, and water drop. Spectrum and swirl run through all colors by themselves.
+- **Satur. -/+** works in every effect. It starts at the maximum, so use **Satur. -** first. At zero the LEDs are white and **Color -/+** shows no change.
 - **Bright -/+** works in all except breathe, which controls the brightness itself.
 
 ## LEDs or OLED stay off

@@ -1,3 +1,6 @@
 build:
+  cmake: firmware/ripple
+  kconfig: firmware/ripple/Kconfig
   settings:
     board_root: .
+    dts_root: firmware/ripple
