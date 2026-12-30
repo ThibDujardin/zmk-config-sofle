@@ -46,10 +46,10 @@ draw_config:
       <tspan x="536" y="1110">pairing of the slot in use.</tspan>
       <tspan x="536" y="1441.5" class="title">Lights and connection</tspan>
       <tspan x="536" y="1458.5">Hold LOWER and RAISE together</tspan>
-      <tspan x="536" y="1492.5">Yellow: key LEDs and power</tspan>
+      <tspan x="536" y="1492.5">Yellow: key LEDs and screens</tspan>
       <tspan x="536" y="1509.5">USB/BT: where typing goes when</tspan>
       <tspan x="536" y="1526.5">both are connected</tspan>
-      <tspan x="536" y="1543.5">After Power ON: wait 10 s,</tspan>
+      <tspan x="536" y="1543.5">After All ON: wait 10 s,</tspan>
       <tspan x="536" y="1560.5">switch both halves off and on</tspan>
 parse_config:
   # Labels shown on the diagram. "type" selects the colour in svg_extra_style.
@@ -99,8 +99,9 @@ parse_config:
     "&bt BT_SEL 4": {t: "Device 5", s: "Bluetooth", type: "bt"}
     "&bt BT_CLR": {t: "Forget device", type: "danger"}
     "&out OUT_TOG": {t: "USB/BT", type: "bt"}
-    "&M_PWR_ON": {t: "Power ON", h: "LED+OLED", type: "nav"}
-    "&ext_power EP_OFF": {t: "Power OFF", h: "LED+OLED", type: "danger"}
+    "&M_PWR_ON": {t: "All ON", h: "power", type: "nav"}
+    "&ext_power EP_OFF": {t: "All OFF", h: "power", type: "danger"}
+    "&oled_tog": {t: "OLED on/off", type: "rgb"}
     "&rgb_ug RGB_HUD": {t: "Color -", type: "rgb"}
     "&rgb_ug RGB_HUI": {t: "Color +", type: "rgb"}
     "&rgb_ug RGB_SAD": {t: "Satur. -", type: "rgb"}

@@ -1,0 +1,5 @@
+description: Turns the OLED of both halves on or off without cutting its power.
+
+compatible: "sofle,behavior-oled-toggle"
+
+include: zero_param.yaml
