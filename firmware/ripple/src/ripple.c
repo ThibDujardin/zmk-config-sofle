@@ -14,7 +14,9 @@
 #include <zephyr/sys/atomic.h>
 
 #include <zmk/behavior.h>
+#include <zmk/activity.h>
 #include <zmk/event_manager.h>
+#include <zmk/events/activity_state_changed.h>
 #include <zmk/events/position_state_changed.h>
 #include <zmk/rgb_underglow.h>
 #include <zmk/workqueue.h>
@@ -63,6 +65,8 @@ int __real_zmk_rgb_underglow_on(void);
 
 static const struct device *const strip = DEVICE_DT_GET(STRIP);
 static atomic_t selected;
+/* Set while this half has seen no key press for CONFIG_ZMK_IDLE_TIMEOUT. */
+static atomic_t idle;
 
 /* Only used on the low priority queue, which is also where ZMK writes to the LEDs. */
 static struct drop drops[MAX_DROPS];
@@ -82,6 +86,36 @@ static bool showing(void) { return atomic_get(&selected) && leds_on(); }
 
 static void render_now(void) {
     k_work_reschedule_for_queue(zmk_workqueue_lowprio_work_q(), &render_work, K_NO_WAIT);
+}
+
+/* ZMK's own effects redraw every 50 ms. Only let them run while this half is in use. */
+static void start_zmk_effect(void) {
+    if (leds_on() && !atomic_get(&idle)) {
+        k_timer_start(&underglow_tick, K_NO_WAIT, K_MSEC(UNDERGLOW_TICK_MS));
+    }
+}
+
+static void darken(struct k_work *work) {
+    /* A key press may have ended the idle time while this was waiting. */
+    if (!atomic_get(&idle)) {
+        return;
+    }
+
+    memset(pixels, 0, sizeof(pixels));
+    int err = led_strip_update_rgb(strip, pixels, RIPPLE_LEDS);
+    if (err) {
+        LOG_ERR("Failed to darken the LEDs (%d)", err);
+    }
+}
+static K_WORK_DEFINE(darken_work, darken);
+
+/*
+ * Stops ZMK's effect and shows black, without changing the saved on/off state. The queue keeps its
+ * order, so a frame that ZMK had already queued is drawn first and the black one stays.
+ */
+static void stop_zmk_effect(void) {
+    k_timer_stop(&underglow_tick);
+    k_work_submit_to_queue(zmk_workqueue_lowprio_work_q(), &darken_work);
 }
 
 static void queue_press(uint8_t position, bool forward) {
@@ -359,8 +393,11 @@ int __wrap_zmk_rgb_underglow_select_effect(int effect) {
     }
 
     set_selected(false);
-    if (leds_on()) {
-        k_timer_start(&underglow_tick, K_NO_WAIT, K_MSEC(UNDERGLOW_TICK_MS));
+    if (atomic_get(&idle)) {
+        /* Changed from the other half: clear any ring that was still showing on this one. */
+        stop_zmk_effect();
+    } else {
+        start_zmk_effect();
     }
     return err;
 }
@@ -371,6 +408,9 @@ int __wrap_zmk_rgb_underglow_on(void) {
     if (atomic_get(&selected)) {
         k_timer_stop(&underglow_tick);
         render_now();
+    } else if (atomic_get(&idle)) {
+        /* Switched on from the other half: stay dark until a key is pressed on this one. */
+        stop_zmk_effect();
     }
     return err;
 }
@@ -387,6 +427,36 @@ static int position_listener(const zmk_event_t *eh) {
 
 ZMK_LISTENER(sofle_ripple, position_listener);
 ZMK_SUBSCRIPTION(sofle_ripple, zmk_position_state_changed);
+
+#if IS_ENABLED(CONFIG_SOFLE_LEDS_OFF_WHEN_IDLE)
+/*
+ * Lit LEDs are by far the largest load on the battery, so ZMK's effects go dark while idle and
+ * return with the next key press. The water drop effect is already dark between key presses.
+ */
+static int activity_listener(const zmk_event_t *eh) {
+    const struct zmk_activity_state_changed *ev = as_zmk_activity_state_changed(eh);
+
+    if (!ev) {
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+
+    bool now_idle = ev->state != ZMK_ACTIVITY_ACTIVE;
+
+    if (atomic_set(&idle, now_idle) == now_idle || atomic_get(&selected) || !leds_on()) {
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+
+    if (now_idle) {
+        stop_zmk_effect();
+    } else {
+        start_zmk_effect();
+    }
+    return ZMK_EV_EVENT_BUBBLE;
+}
+
+ZMK_LISTENER(sofle_leds_idle, activity_listener);
+ZMK_SUBSCRIPTION(sofle_leds_idle, zmk_activity_state_changed);
+#endif
 
 static int on_pressed(struct zmk_behavior_binding *binding, struct zmk_behavior_binding_event event) {
     if (showing()) {

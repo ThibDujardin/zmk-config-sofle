@@ -30,4 +30,18 @@ config SOFLE_RIPPLE_WIDTH
     range 50 500
     default 130
 
+config SOFLE_LEDS_OFF_WHEN_IDLE
+    bool "Turn the LEDs dark while the keyboard is idle"
+    default y
+    help
+      After ZMK_IDLE_TIMEOUT without a key press, solid, breathe, spectrum and
+      swirl go dark. The next key press shows them again. The saved on/off
+      state does not change, so the LEDs are still on after deep sleep.
+
 endif
+
+config SOFLE_OLED_TOGGLE
+    bool "Key that turns the OLED screens on and off"
+    default y
+    depends on ZMK_DISPLAY && ZMK_DISPLAY_BLANK_ON_IDLE
+    depends on DT_HAS_SOFLE_BEHAVIOR_OLED_TOGGLE_ENABLED
