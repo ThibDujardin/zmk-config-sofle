@@ -143,13 +143,13 @@
             display-name = "raise";
 // ------------------------------------------------------------------------------------------------------------
 // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |  DEL  |
-// |       | INS  | SHOT | MENU  | PSCR  |      |                | PGUP |PGDWN |       |      |       | BKSPC |
+// |       | INS  | SHOT | MENU  | PSCR  |      |                | PGUP |PGDWN | PREV  | PLAY | NEXT  | BKSPC |
 // |       | ALT  | CTRL | SHIFT |       | CAPS |                | <-   |   v  |   ^   |  ->  |  DEL  | BKSPC |
 // |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |  <   |   >   |  `   |   ~   |       |
 //                |      |       |       |      |      |  |      |      |      |       |      |
             bindings = <
 &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                  &trans    &trans    &trans   &trans    &trans  &kp DEL
-&trans     &kp INS      &kp LG(FR_N4) &kp K_CMENU &kp PSCRN    &trans                        &kp PG_UP &kp PG_DN &trans   &trans    &trans  &kp BSPC
+&trans     &kp INS      &kp LG(FR_N4) &kp K_CMENU &kp PSCRN    &trans                        &kp PG_UP &kp PG_DN &kp C_PREV &kp C_PLAY_PAUSE &kp C_NEXT &kp BSPC
 &trans     &kp LALT     &kp LCTRL    &kp LSHFT    &trans       &kp CLCK                      &kp LEFT  &kp DOWN  &kp UP   &kp RIGHT &kp DEL &kp BSPC
 &trans     &M_UNDO      &M_CUT       &M_COPY      &M_PASTE     &trans        &trans  &trans  &trans    &kp MAC_LT &kp MAC_GT &kp MAC_GRAVE &kp MAC_TILDE &trans
                         &trans       &trans       &trans       &trans        &trans  &trans  &trans    &trans    &trans   &trans

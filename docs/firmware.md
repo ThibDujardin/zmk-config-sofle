@@ -35,6 +35,10 @@ The keyboard remembers up to five computers or phones, one per slot. Hold `raise
 
 When USB and Bluetooth are both connected, **USB/BT** (hold `lower` and `raise`, then press the right encoder position) chooses which one receives typing.
 
+## Media keys
+
+Hold `raise` and press I, O, or P for the previous track, play/pause, or the next track. Without `raise`, turn the left knob for the volume, press it to mute, and press the right knob to play or pause.
+
 ## Screenshots
 
 macOS does not use the Print Screen key. Hold `raise` and press the Z position to select an area to capture on macOS (Cmd+Shift+4), or the R position for the Windows Print Screen key.
