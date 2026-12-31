@@ -101,6 +101,8 @@
     keymap {
         compatible = "zmk,keymap";
 
+        // Clockwise is the second action: the left knob was seen to report its turns backwards, the right one is assumed to.
+
         default_layer {
             display-name = "AZERTY";
 // ------------------------------------------------------------------------------------------------------------
@@ -117,7 +119,7 @@
                           &kp LCTRL &kp LALT &kp LGUI &mo LOWER &kp SPACE &kp RET &mo RAISE &kp MAC_RPAR &kp FR_DLLR &kp MAC_MINUS
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_DN PG_UP>;
         };
 
         lower_layer {
@@ -136,7 +138,7 @@
                     &trans    &trans      &trans    &trans     &trans &trans  &trans    &trans   &trans          &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_DN PG_UP>;
         };
 
         raise_layer {
@@ -155,7 +157,7 @@
                         &trans       &trans       &trans       &trans        &trans  &trans  &trans    &trans    &trans   &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_DN PG_UP>;
         };
 
         adjust_layer {
