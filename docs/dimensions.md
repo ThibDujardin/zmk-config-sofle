@@ -1,6 +1,6 @@
 # Case dimensions
 
-This is the dimensional reference for V10/V12/V7. All lengths are in millimeters. The [maker STEP](../case/sources/pcb/sofle-rgb-mx-20260424-pcb.step) was aligned in CAD to the shell (about 0.1 mm average agreement); that does not identify the user's PCB revision. Photo estimates are only accurate to about ±0.2 mm at best.
+This is the dimensional reference for the V10 shell, V12 slider, and V11 bottom. All lengths are in millimeters. The [maker STEP](../case/sources/pcb/sofle-rgb-mx-20260424-pcb.step) was aligned in CAD to the shell (about 0.1 mm average agreement); that does not identify the user's PCB revision. Photo estimates are only accurate to about ±0.2 mm at best.
 
 ## Coordinate frame
 
@@ -25,12 +25,21 @@ Use the left half in assembly orientation, not the print STL orientation. X poin
 
 The V10 pocket has a 1.2 mm front web, shoulders above, and a sill below. The V12 slider back is at `v = -3.65`, and the finger fronts are at `v = -2.5`. If the knob tip extends beyond `v = -2.5`, a large plug could touch it. See the [slider section](../images/case/slider-section.png).
 
-## V7 screw stack
+## V11 screw stack
 
 - Screw centers `(x, y)`: `(-53.98, 31.67)`, `(-54.28, -6.60)`, `(48.49, -25.86)`, `(21.80, -4.07)`, `(21.82, 36.19)`. Nominal free hole: Ø2.3.
-- Five columns: radius 4, top at `z = -8.5`. Each V7 insert pocket opens upward and is Ø3.2 × 5 deep.
-- Two 3 mm foam layers compress to about 3.35 between each column and the nominal PCB underside. Keep each screw path clear.
-- M2×16 from the plate top gives 4 mm of nominal insert engagement. The user's available M2 lengths are 6, 8, 10, 12, 16, and 20.
-- A diode and a lead sit about 3.1 from the screw center at `(21.82, 36.19)`. Forcing the bottom upward by about 0.85 can bring a column against a diode, especially if the PCB sits lower than modeled.
+- Five columns: radius 7, top at `z = -7.7`, solid down to the floor.
+- One 3 mm foam layer compresses to about 2.55 between each column and the nominal PCB underside, with 5.5 of column on each side of the screw.
+- M2×20 from the plate top (`z = 1.5`) ends at `z = -18.5`, level with the underside. The user's available M2 lengths are 6, 8, 10, 12, 16, and 20.
+- Hex nut pocket, open at the underside: 4.3 across flats, 2.4 deep. The nut is assumed to be the standard 4.0 across flats × 1.6 thick; it was not measured. In the printed trial it only entered the 4.3 pocket (not 4.1 or 4.2), with some effort. It sits 0.8 inside the underside, under 8.4 of plastic.
+- A diode and a lead sit about 3.1 from the screw center at `(21.82, 36.19)`, above the wide column. Component height is assumed to be at most 1.9.
 
-See the [V7 bottom section](../images/case/bottom-section.png) and the [assembly instructions](printing-and-assembly.md).
+Clearance between a column and a 1.9 component, with the bottom flush:
+
+| Rim to PCB underside | Clearance |
+| --- | --- |
+| 13.35 (modeled) | 0.65 |
+| 13.0 | 0.30 |
+| 12.7 | 0 |
+
+See the [V11 bottom section](../images/case/bottom-section.png) and the [assembly instructions](printing-and-assembly.md).

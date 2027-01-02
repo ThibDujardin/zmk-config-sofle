@@ -1,14 +1,14 @@
 # Case files
 
-Use these STL files, not the CAD inputs or upstream 3MFs. The left and right top shells are printed and validated. The slider and bottom remain to be validated in the full assembly; the parts for the right side are exact X mirrors.
+Use these STL files, not the CAD inputs or upstream 3MFs. The left and right top shells are printed and validated. The user reports the V11 bottoms as good; see the [scope of each trial](../docs/design-and-status.md). The parts for the right side are exact X mirrors.
 
 ### Left-side models
 
-These are FreeCAD views of the printable meshes, not photographs of the assembled keyboard.
+These are rendered views of the printable meshes, not photographs of the assembled keyboard.
 
 | Top shell, viewed from inside | Bottom, viewed from inside |
 | --- | --- |
-| ![Left top shell](../images/case/top-left.png) | ![Left bottom and insert columns](../images/case/bottom-left.png) |
+| ![Left top shell](../images/case/top-left.png) | ![Left bottom with its five wide screw columns](../images/case/bottom-left.png) |
 
 ### Printable parts
 
@@ -16,7 +16,7 @@ These are FreeCAD views of the printable meshes, not photographs of the assemble
 | --- | --- | --- |
 | Top shell — validated | [STL](left/top.stl) | [STL](right/top.stl) |
 | Power slider — assembly trial pending | [STL](left/slider.stl) | [STL](right/slider.stl) |
-| Bottom — trial pending | [STL](left/bottom.stl) | [STL](right/bottom.stl) |
+| Bottom V11 — reported good | [STL](left/bottom.stl) | [STL](right/bottom.stl) |
 
 ## Test pieces
 
@@ -24,9 +24,9 @@ These are FreeCAD views of the printable meshes, not photographs of the assemble
 | --- | --- | --- |
 | USB corner, located by two switches | [STL](test-pieces/usb-corner-left.stl) | [STL](test-pieces/usb-corner-right.stl) |
 | Wall coupon, isolated pocket geometry | [STL](test-pieces/wall-left.stl) | [STL](test-pieces/wall-right.stl) |
-| Heat-set insert practice piece | [STL](test-pieces/insert-practice.stl) | — |
+| M2 nut trial, three pocket sizes | [STL](test-pieces/nut-trial.stl) | — |
 
-Do not clamp the USB corner down with screws. The insert piece is a single column cut from the bottom; its geometry was checked by script only, without independent review or a physical trial.
+Do not clamp the USB corner down with screws. The nut trial has pockets of 4.1, 4.2, and 4.3 mm across flats, marked by one, two, and three notches. The user's nut only entered the 4.3 mm pocket, with some effort, and the V11 bottoms use that size. Print it first if your nuts, filament, or printer differ.
 
 ## Upstream base
 
