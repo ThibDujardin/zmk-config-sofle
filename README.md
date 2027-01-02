@@ -6,7 +6,7 @@ This repository tracks a wireless Sofle keyboard, its 3D-printed case, and its Z
 
 ## Case status
 
-Both top shells have been printed and validated; these are the final top-shell files. The left PLA power slider also worked on a printed USB corner: ON/OFF worked, the USB-C cable went fully in, and charging worked. The slider in PETG and the bottom have not yet been validated in the assembled case.
+Both top shells have been printed and validated; these are the final top-shell files. The left PLA power slider also worked on a printed USB corner: ON/OFF worked, the USB-C cable went fully in, and charging worked. The user also reports the V11 bottoms as good ([scope of each trial](docs/design-and-status.md)). They use M2×20 screws, M2 nuts, and one layer of 3 mm foam; the earlier heat-set insert design was dropped. The slider in PETG has no separate report yet.
 
 - [Current STL files, test pieces, and CAD sources](case/README.md)
 - [Printing and assembly](docs/printing-and-assembly.md)
@@ -18,8 +18,8 @@ Both top shells have been printed and validated; these are the final top-shell f
 - [PandaKB Sofle RGB MX Kit3 wireless](https://pandakb.com/products/pcb-kit/sofle-rgb-mx-pcb-kit/), nRF52840 nice!nano-type controllers, OLED, and one encoder observed on the left. The physical PCB revision is not confirmed.
 - Outemu Honey Peach V3 silent linear MX switches.
 - Two 3.7 V, 1500 mAh batteries, each 75 × 40 × 3 mm, with MX1.25 connectors.
-- Brass M2 heat-set inserts, 4 mm long and 3.5 mm outside diameter; M2×16 screws through the top plate.
-- Black adhesive foam, 6 mm wide and 3 mm thick, two layers per screw column.
+- Per half: five M2×20 screws through the top plate and five standard M2 hex nuts pressed into the underside. No heat-set inserts.
+- Black adhesive foam, 6 mm wide and 3 mm thick: one layer on each side of every screw.
 - White braided Apple USB-C cable used for the corner test.
 
 See the [PandaKB electronics build guide](https://pandakb.com/build-guides/sofle-rgb-mx-build-guide/) for the kit, and use the case-specific assembly instructions above.

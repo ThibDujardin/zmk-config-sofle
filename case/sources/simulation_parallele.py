@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Can the slider escape? 6-DoF random walk, one process per CPU core. Needs numpy only (the Python shipped with FreeCAD works too).
 Obstacles: shell wall, bottom tab, PCB edge. It is a random search: "held" is strong evidence, not a proof.
-Run lancer.py first to generate the V12 slider points. The default models V7
+Run lancer.py first to generate the V12 slider points. The default models V11
 without a retaining tab. Run again with --sans-pcb as an escape control."""
 import argparse, os, time
 from concurrent.futures import ProcessPoolExecutor

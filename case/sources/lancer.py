@@ -13,7 +13,7 @@ STEPS = (
     'build-slider.py',
     'build-bottom.py',
     'build-usb-corner.py',
-    'build-insert-practice.py',
+    'build-nut-trial.py',
     '_verification.py',
 )
 
